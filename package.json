@@ -7,6 +7,7 @@
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
     "build": "docusaurus build",
+    "postbuild": "docusaurus-mcp-verify",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
@@ -28,12 +29,13 @@
     "@docusaurus/theme-classic": "3.10.2",
     "@docusaurus/theme-common": "3.10.2",
     "@docusaurus/theme-live-codeblock": "3.10.2",
-    "@fontsource-variable/rubik": "^5.3.0",
+    "@fontsource-variable/rubik": "^5.3.1",
     "@mdx-js/react": "3.1.1",
     "@phosphor-icons/react": "2.1.10",
     "alias-kitchen": "0.2.4",
     "clsx": "2.1.1",
     "css-vars-hook": "0.8.4",
+    "docusaurus-plugin-mcp-server": "^2.7.2",
     "koval-ui": "0.22.0",
     "prism-react-renderer": "2.4.1",
     "react": "19.3.1",
@@ -47,9 +49,9 @@
     "@docusaurus/types": "3.10.2",
     "husky": "9.1.7",
     "is-ci": "4.1.0",
-    "lint-staged": "17.6.0",
-    "prettier": "3.9.10",
-    "typescript": "7.0.2"
+    "lint-staged": "17.7.1",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
   },
   "browserslist": {
     "production": [

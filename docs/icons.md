@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 5
 ---
 
 # ⚙️ Icons API
@@ -18,7 +18,7 @@ Koval UI supports of external icons. When some component in the library exposes 
 [Button](https://morewings.github.io/koval-ui/?path=/docs/components-button--docs) and [various input components](https://koval.support/inputs/inputs) support `prefix` and `suffix` props, which can be used to extend your component with icon.
 
 :::tip[icon weight]
-Set `weight="fill"` to enable this visual style in your app. 
+Set `weight="fill"` to enable this visual style in your app.
 :::
 
 ## `Button` with prefix and suffix icons
