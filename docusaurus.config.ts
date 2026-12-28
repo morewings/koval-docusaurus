@@ -15,7 +15,10 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://koval.support',
+  url:
+    process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_BRANCH_URL
+      ? `https://${process.env.VERCEL_BRANCH_URL}`
+      : 'https://koval.support',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
@@ -77,6 +80,15 @@ const config: Config = {
 
   plugins: [
     'vercel-analytics',
+    [
+      'docusaurus-plugin-mcp-server',
+      {
+        server: {
+          name: 'koval-ui',
+          version: '1.0.0',
+        },
+      },
+    ],
     [
       '@docusaurus/plugin-client-redirects',
       {
@@ -190,6 +202,10 @@ const config: Config = {
         {
           href: 'https://github.com/morewings/koval-ui',
           label: 'GitHub',
+          position: 'right',
+        },
+        {
+          type: 'custom-mcpInstall',
           position: 'right',
         },
       ],
