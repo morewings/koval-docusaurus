@@ -24,6 +24,20 @@ Use the **Install MCP** button in the top navigation bar to pick your AI tool an
 
 ## Connect your AI agent
 
+### Google Antigravity
+
+Add the server to `~/.gemini/config/mcp_config.json` (or open **Additional Options (`...`) → MCP Servers** in Antigravity):
+
+```json title="~/.gemini/config/mcp_config.json"
+{
+  "mcpServers": {
+    "koval-ui": {
+      "url": "https://koval.support/mcp"
+    }
+  }
+}
+```
+
 ### Claude Code
 
 ```bash
