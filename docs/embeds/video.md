@@ -1,22 +1,12 @@
 # Video player
 
-Video component plays provided video file using a HTMLVideoElement.
+`Video` component plays a video file using `HTMLVideoElement`. It renders a custom overlay with play, seek, volume, Picture-in-Picture, fullscreen, and download controls.
 
-## Provide a source
+:::info
 
-Developer can choose between two ways of audio source configuration. `src` allows setting a single URL of the audio file to embed.
+See the interactive `Video` playground and stories in [Storybook](https://morewings.github.io/koval-ui/?path=/docs/embeds-iframe-video--docs).
 
-`sources` accepts and array of Source config objects. `mediaCondition` allows using this source depending on provided Media Query.
-
-```js
-const sources = [
-  {
-    src: 'foo.ogg',
-    type: 'video/ogg',
-    mediaCondition: '(width >= 800px)',
-  },
-];
-```
+:::
 
 ## Demo
 
@@ -36,128 +26,208 @@ function Example(props) {
 }
 ```
 
+## Provide a source
+
+`Video` uses the shared [Sources API](/docs/embeds/sources-api). Provide **either** `src` **or** `sources` — the props are mutually exclusive, and one of them is required. TypeScript reports an error when both or neither are passed.
+
+- `src` sets a single video file URL.
+- `sources` accepts an array of `MediaSource` objects rendered as `<source>` children of `<video>`. The browser plays the first entry it supports.
+
+```ts
+// import type {MediaSource} from 'koval-ui';
+
+type MediaSource = {
+  /** Media resource URL */
+  src: string;
+  /** MIME type, optionally with codecs, e.g. 'video/webm; codecs="vp9"' */
+  type?: string;
+  /** CSS media query, mapped to `<source media>` */
+  mediaCondition?: string;
+};
+```
+
+```jsx live
+//import {Video} from 'koval-ui';
+
+function Example(props) {
+  return (
+    <Video
+      title="Sons of AI: Koval in the Code"
+      width={720}
+      height={405}
+      poster="/img/video-poster.png"
+      sources={[
+        {
+          src: '/img/dub.webm',
+          type: 'video/webm',
+        },
+      ]}
+    />
+  );
+}
+```
+
+A typical multi-format setup:
+
+```ts
+import type {MediaSource} from 'koval-ui';
+
+const sources: MediaSource[] = [
+  {src: '/video/clip.webm', type: 'video/webm'},
+  {src: '/video/clip.mp4', type: 'video/mp4'},
+];
+```
+
+:::tip
+
+Put more efficient formats first and include `type` on each entry. The browser can then skip formats it cannot play without downloading them.
+
+:::
+
+`mediaCondition` is evaluated when the browser picks a source (on first load, or after `src`/`sources` change). It is not re-evaluated when the viewport is resized, so it suits choices like serving a smaller file to narrow screens rather than live switching.
+
+When `src` or `sources` change at runtime, `Video` reloads the media and resets playback state (play mode, current time, duration, ready state).
+
 ## Props
+
+`Video` also accepts standard [Component API](/docs/component-api) props (`className`, `id`, `role`, `data-*`, `aria-*`), which are applied to the `<video>` element. `ref` is forwarded to the underlying `HTMLVideoElement`.
 
 ### `src`
 
 type: `string`
 
-Provide video url
+Provide the video file URL. Mutually exclusive with `sources`.
 
-See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#src)
+See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video#src)
 
 ### `sources`
 
-type: `Source[]`
+type: `MediaSource[]`
 
-Provide video sources configs array. An advanced alternative to `src` prop
+Provide an array of video source configs. Mutually exclusive with `src`. See [Provide a source](#provide-a-source) and [Sources API](/docs/embeds/sources-api).
+
+See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source)
 
 ### `width`
 
-type: `number | '100%'`
+type: `number | '100%'` (default: `'100%'`)
 
-Set the width of the video file
+Set the width of the video player. Combined with `height` to define the aspect ratio; scales down to fit narrower containers.
 
 ### `height`
 
 type: `number`
 
-Set the height of the video file
+Set the height of the video player in pixels.
 
 ### `poster`
 
 type: `string`
 
-A URL for an image to be shown while the video is downloading.
+A URL for an image shown before playback starts or while the video is downloading.
 
-See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#poster)
-
-### `loop`
-
-type: `boolean`
-
-Enable to automatically seek back to the start upon reaching the end of the video
-
-See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#loop)
-
-### `showTitle`
-
-type: `boolean`
-
-Show video title
+See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video#poster)
 
 ### `title`
 
 type: `string`
 
-Provide a title for the video
+Provide a title for the video. Defaults to the file name of the active source (`currentSrc`, falling back to `src` or the first `sources` entry before playback loads).
+
+### `showTitle`
+
+type: `boolean` (default: `true`)
+
+Show the video title bar.
+
+### `loop`
+
+type: `boolean` (default: `false`)
+
+Automatically seek back to the start upon reaching the end of the video.
+
+See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video#loop)
+
+### `muted`
+
+type: `boolean` (default: `false`)
+
+Silence audio during playback.
+
+See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video#muted)
 
 ### `preload`
 
-type: `'none' | 'metadata' | 'auto'`
+type: `'none' | 'metadata' | 'auto'` (default: `'auto'`)
 
-Select loading mode
+Select loading mode:
 
-- `none` – video shouldn't be preloaded.
-- `metadata` – only video metadata (for example, length) is fetched.
-- `auto` – whole video file can be downloaded.
+- `none` – video should not be preloaded.
+- `metadata` – only video metadata (for example, duration) is fetched.
+- `auto` – the whole video file can be downloaded.
 
-See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#preload)
+See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video#preload)
 
 ### `autoPlay`
 
-type: `boolean`
+type: `boolean` (default: `false`)
 
-Enable to play video automatically when it loads
+Play video automatically when it loads.
 
-See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#autoplay)
+See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video#autoplay)
 
 ### `enablePictureInPicture`
 
-type: `boolean`
+type: `boolean` (default: `true`)
 
-Enable Picture-in-picture mode
+Enable Picture-in-Picture mode and show its button.
 
-See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#disablepictureinpicture)
+See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video#disablepictureinpicture)
 
 ### `showDownload`
 
-type: `boolean`
+type: `boolean` (default: `true`)
 
-Display the download video button
+Display the download video button in the title overlay.
 
 ### `enableFullscreen`
 
-type: `boolean`
+type: `boolean` (default: `true`)
 
-Show the fullscreen mode button
+Show the fullscreen mode button.
 
 ### `showControls`
 
-type: `boolean`
+type: `boolean` (default: `true`)
 
-Show video play controls
+Show video playback controls.
 
 ### `onReady`
 
 type: `(event: SyntheticEvent<HTMLVideoElement>) => void`
 
-Set a callback to run when the video is buffered enough to play on the user side
+Callback invoked when the video is buffered enough to play.
 
 ### `onError`
 
 type: `(event: SyntheticEvent<HTMLVideoElement>) => void`
 
-Set a callback to capture video errors
+Callback invoked on video loading or playback errors.
 
 ### `onPlay`
 
 type: `(event: SyntheticEvent<HTMLVideoElement>) => void`
 
-Set a callback to run when the user plays the video
+Callback invoked when the user starts playback.
 
 ### `onPause`
 
 type: `(event: SyntheticEvent<HTMLVideoElement>) => void`
 
-Set a callback to run when the user pauses the video
+Callback invoked when the user pauses playback.
+
+## Types
+
+```ts
+import type {VideoProps, MediaSource} from 'koval-ui';
+```
