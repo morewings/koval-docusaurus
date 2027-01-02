@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 1
 title: 🧩 Next.js
 description: Use Koval UI with Next.js App Router, Pages Router, Server-Side Rendering (SSR), next/link, Server Actions, and locale hydration.
 ---

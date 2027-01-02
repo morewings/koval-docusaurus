@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 5
 title: 🧩 Client-Side Routers
 description: Connect Koval UI NavLink, Breadcrumbs, Text, and action buttons with React Router, Remix, and TanStack Router.
 ---

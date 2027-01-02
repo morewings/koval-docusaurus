@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 4
 title: 🧩 styled-components & CSS Modules
 description: Style and extend Koval UI components with styled-components, Emotion, or CSS Modules using CSS layers and --kg-* variables.
 ---
@@ -54,7 +54,7 @@ export const PlanFeature = () => (
 
 :::tip[Best practices with CSS-in-JS]
 
-- `styled(Component)` works best on layout, typography, card, and button primitives. On complex multi-element widgets such as `DataTable`, `Carousel`, or composite inputs, `className` targets only the outer wrapper container (see [Library API](/docs/integrations/library-api#single-element-vs-composite-components)).
+- `styled(Component)` works best on layout, typography, card, and button primitives. On complex multi-element widgets such as `DataTable`, `Carousel`, or composite inputs, `className` targets only the outer wrapper container (see [Component API](/docs/component-api#single-element-vs-composite-components)).
 - When combining `styled-components` with [Next.js App Router](/docs/integrations/nextjs), wrap Koval's `<Provider>` inside your `StyledComponentsRegistry` (`useServerInsertedHTML`) so server-extracted styles cover all rendered components.
 
 :::

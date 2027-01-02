@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 6
 title: 🧩 Testing & Ecosystem
 description: Test Koval UI components in Vitest, React Testing Library, and Playwright, and connect form libraries, SVG icon packs, Markdown/CMS HTML, and AI coding tools.
 ---
@@ -28,7 +28,7 @@ export const renderWithKoval = (
 
 ### Testing Tips
 
-- **Prefer semantic queries, fall back to `data-testid`** — Koval components render native HTML elements (`<button>`, `<input>`, `<select>`, `<dialog>`, `<table>`), so `getByRole` and `getByLabelText` work out of the box. For extra hooks, pass `data-testid` via the [Library API](/docs/integrations/library-api).
+- **Prefer semantic queries, fall back to `data-testid`** — Koval components render native HTML elements (`<button>`, `<input>`, `<select>`, `<dialog>`, `<table>`), so `getByRole` and `getByLabelText` work out of the box. For extra hooks, pass `data-testid` via the [Component API](/docs/component-api).
 - **Browser-mode testing for native APIs** — Components such as `Dialog` (native `<dialog>` `showModal()`), `Select` (Customizable Select), `DataTable` (`ResizeObserver` virtualization), and `InputText` (`ValidityState` constraint validation) exercise real browser APIs and test most accurately in real Chromium environments such as Vitest Browser Mode (`@vitest/browser-playwright`) or Playwright.
 
 ## Form Libraries

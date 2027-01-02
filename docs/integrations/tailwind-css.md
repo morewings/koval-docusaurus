@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 3
 title: 🧩 Tailwind CSS
 description: Configure CSS Cascade Layer ordering between Koval UI and Tailwind CSS v4 or v3, and map --kg-* theme variables to Tailwind utilities.
 ---

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 2
 title: 🧩 Google Fonts
 description: Configure custom primary and monospace Google Fonts in Koval UI themes using next/font/google, Fontsource, or the Google Fonts CDN.
 ---
