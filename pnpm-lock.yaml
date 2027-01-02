@@ -213,8 +213,8 @@ importers:
         specifier: 3.10.2
         version: 3.10.2(3c328c8f05d0ebc021a88056256c5af2)
       '@fontsource-variable/rubik':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.1
       '@mdx-js/react':
         specifier: 3.1.1
         version: 3.1.1(@types/react@19.3.4)(react@19.3.1)
@@ -1513,8 +1513,8 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@fontsource-variable/rubik@5.3.1':
-    resolution: {integrity: sha512-PfzyMlMNqx6JblIFiSv8p3YqDWubKu3HlriB5fy9R+GxsOJw7hUkxoDXxvewPhPmHW6DhIEVLvP+tJyk+cvCIA==}
+  '@fontsource-variable/rubik@6.0.1':
+    resolution: {integrity: sha512-ZF9nloUYmItOc4O5QcLV4Lst+HGJ02vc/H+8Fp+87bRJCDg5SCpHDVqWvwG00oucRIdJptHJsIuIOJDuNdDzwg==}
 
   '@gleanwork/mcp-config-schema@5.4.1':
     resolution: {integrity: sha512-A7ELJT3DgR1g37f52mFdwbxJRiEKgDDuWbRFtKt2/YQmGLFKx5m2OnWcgLbuY9jglNyC33me+SPZkp51svN/ug==}
@@ -8756,7 +8756,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@fontsource-variable/rubik@5.3.1': {}
+  '@fontsource-variable/rubik@6.0.1': {}
 
   '@gleanwork/mcp-config-schema@5.4.1(zod@4.6.7)':
     dependencies:
