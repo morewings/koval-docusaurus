@@ -5,9 +5,9 @@ authors: [morewings]
 tags: [component]
 ---
 
-Styling a `<select>` dropdown always meant choosing between an unstyled OS widget or shipping a heavy JavaScript reimplementation. Not anymore.
+Styling a `<select>` dropdown always meant choosing between an unstyled OS widget or shipping a heavy JavaScript reimplementation. [Not anymore](https://github.com/morewings/koval-ui/releases/tag/v0.23.2).
 
-Koval UI's `Select` since [0.23.2](https://github.com/morewings/koval-ui/releases/tag/v0.23.2) uses the modern [Customizable Select](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select) CSS standard (`appearance: base-select`) to render a fully themed dropdown-modeled after `MenuActions` with **zero extra JavaScript** and full native accessibility.
+Koval UI's `Select` uses the modern [Customizable Select](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select) CSS standard (`appearance: base-select`) to render a fully themed dropdown-modeled after `MenuActions` with **zero extra JavaScript** and full native accessibility.
 
 ![Koval UI Select component open with grouped options and styled picker](/img/select.png)
 
