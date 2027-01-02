@@ -234,8 +234,8 @@ importers:
         specifier: ^2.7.2
         version: 2.7.2(ff6cb0890dc28b36ec90b5b44378bb74)
       koval-ui:
-        specifier: 0.23.2
-        version: 0.23.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.23.3
+        version: 0.23.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       prism-react-renderer:
         specifier: 2.4.1
         version: 2.4.1(react@19.3.1)
@@ -4146,8 +4146,8 @@ packages:
     resolution: {integrity: sha512-eTIzlVOSUR+JxdDFepEYcBMtZ9Qqdef+rnzWdRZuMbOywu5tO2w2N7rqjoANZ5k9vywhL6Br1VRjUIgTQx4E8w==}
     engines: {node: '>=6'}
 
-  koval-ui@0.23.2:
-    resolution: {integrity: sha512-Nh0k9dHbtRM8Uu622kDPqiolCSy0fOeFlOKzxUYbSKYxsP1szi32tguAXmPIlhGCiUFuiFfvateUncsCw7tzyg==}
+  koval-ui@0.23.3:
+    resolution: {integrity: sha512-rgRlOEBEeCG0G7nHrtQS55eIM7OZGhAc2fbrCnpUTDU23yYdS02hILzQBRAUHqygIWWKTR+XY0Beg5RPBUhPJg==}
     peerDependencies:
       react: '>=18.3.1'
       react-dom: '>=18.3.1'
@@ -11562,7 +11562,7 @@ snapshots:
 
   kleur@3.0.3: {}
 
-  koval-ui@0.23.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  koval-ui@0.23.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@floating-ui/react-dom': 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@material-symbols/svg-700': 0.45.10
