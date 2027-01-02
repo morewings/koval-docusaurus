@@ -46,3 +46,9 @@ const ref = useRef<HTMLButtonElement>(null);
 
 <Button ref={ref} />;
 ```
+
+:::info[See also]
+
+For practical guides on combining these props with Next.js, Tailwind CSS, `styled-components`, routers, and testing tools, see [Library API](/docs/integrations/library-api) in the [Integrations](/docs/category/integrations) chapter.
+
+:::

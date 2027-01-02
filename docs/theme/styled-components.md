@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 4
 ---
 
 # 🧩 styled-components Integration
@@ -17,6 +17,6 @@ const StyledParagraph = styled(P)`
 
 :::tip
 
-This feature works best with [Typography](/docs/category/typography) and other basic components. It's not very capable with complex components.
+This feature works best with [Typography](/docs/category/typography) and other basic components. It's not very capable with complex components. See [styled-components & CSS Modules](/docs/integrations/styled-components) for examples using `--kg-*` theme tokens and Next.js SSR.
 
 :::
