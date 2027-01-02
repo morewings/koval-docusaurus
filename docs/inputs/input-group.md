@@ -1,10 +1,10 @@
 ---
-sidebar_position: 4
+sidebar_position: 7
 ---
 
 # Input groups
 
-The `InputGroup` component is a powerful tool for managing groups of [InputCheckbox](https://morewings.github.io/koval-ui/?path=/docs/inputs-checkbox--docs) or [InputRadio](https://morewings.github.io/koval-ui/?path=/docs/inputs-radio--docs) components, ensuring that labels and hints are properly rendered and that group `name`, `required` and `disabled` states are consistently applied. This enhances the overall user experience and accessibility of your forms.
+The `InputGroup` component is a powerful tool for managing groups of [`InputCheckbox`](/docs/inputs/interactive#inputcheckbox) or [`InputRadio`](/docs/inputs/interactive#inputradio) components, ensuring that labels and hints are properly rendered and that group `name`, `required` and `disabled` states are consistently applied. This enhances the overall user experience and accessibility of your forms.
 
 ## Group API
 

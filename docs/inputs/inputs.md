@@ -25,19 +25,19 @@ available on a standard `HTMLInputElement` element. They are grouped into three 
 | autoFocus | boolean | Provide substitute for native autofocus functionality. |
 | form      | string  | Set native HTML `form` attribute.                      |
 
-## Input types
+## Input categories
 
-Koval has three major types of inputs: **interactive**, **textual** and **numeric**.
+Koval groups its input components across three dedicated pages so each component has its own direct section link and live playground:
 
-| Category        | What it captures                                        | Typical component                       |
-| --------------- | ------------------------------------------------------- | --------------------------------------- |
-| **Interactive** | Click / tap / touch – e.g. checkboxes, radios, switches | `InputCheckbox`, `InputRadio`, `Select` |
-| **Textual**     | Text entry via keyboard (or other text‑input hardware)  | `InputText`, `Textarea`                 |
-| **Numeric**     | Textual input that only accepts numbers                 | `InputNumber`, `InputRange`             |
+| Category                                                           | What it captures                                                          | Components                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **[Textual and Numeric inputs](/docs/inputs/textual-and-numeric)** | Keyboard text and numeric entry                                           | [`InputText`](/docs/inputs/textual-and-numeric#inputtext), [`InputPassword`](/docs/inputs/textual-and-numeric#inputpassword), [`Textarea`](/docs/inputs/textual-and-numeric#textarea), [`InputNumber`](/docs/inputs/textual-and-numeric#inputnumber), [`InputNumeric`](/docs/inputs/textual-and-numeric#inputnumeric)                                                                                                          |
+| **[Interactive inputs](/docs/inputs/interactive)**                 | Pointer, touch, selection, and native browser pickers                     | [`InputCheckbox`](/docs/inputs/interactive#inputcheckbox), [`InputRadio`](/docs/inputs/interactive#inputradio), [`Select`](/docs/inputs/interactive#select), [`InputDate`](/docs/inputs/interactive#inputdate), [`InputTime`](/docs/inputs/interactive#inputtime), [`InputRange`](/docs/inputs/interactive#inputrange), [`InputColor`](/docs/inputs/interactive#inputcolor), [`InputFile`](/docs/inputs/interactive#inputfile) |
+| **[Synthetic inputs](/docs/inputs/synthetic)**                     | Composite inputs for patterns without an exact single native HTML element | [`InputDateTime`](/docs/inputs/synthetic#inputdatetime)                                                                                                                                                                                                                                                                                                                                                                        |
 
 ## Interactive input
 
-Interactive inputs capture user input provided by mouse, touchscreen, etc.
+Interactive inputs capture user input provided by mouse, touchscreen, or native browser pickers. See [Interactive inputs](/docs/inputs/interactive) for every component.
 
 ```jsx live
 //import {InputCheckbox} from 'koval-ui';
@@ -53,7 +53,7 @@ Outside native props interactive inputs accept input-specific props based on the
 
 ## Textual input
 
-Textual inputs capture the user text input provided by the keyboard.
+Textual inputs capture the user text input provided by the keyboard. See [Textual and Numeric inputs](/docs/inputs/textual-and-numeric) for every component.
 
 ```jsx live
 //import {InputText} from 'koval-ui';
