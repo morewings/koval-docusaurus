@@ -202,7 +202,7 @@ const config: Config = {
         {
           href: 'https://github.com/morewings/koval-ui',
           label: 'GitHub',
-          position: 'right',
+          position: 'left',
         },
         {
           type: 'custom-mcpInstall',
