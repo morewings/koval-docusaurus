@@ -165,6 +165,10 @@ See the [`InputFile` story](https://morewings.github.io/koval-ui/?path=/docs/inp
 //import {InputFile} from 'koval-ui';
 
 function Example(props) {
-  return <InputFile placeholder="Choose an image..." accept="image/*" />;
+  return (
+    <div style={{width: 'fit-content'}}>
+      <InputFile placeholder="Choose an image..." accept="image/*" />
+    </div>
+  );
 }
 ```
